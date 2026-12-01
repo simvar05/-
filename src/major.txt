@@ -1,0 +1,23 @@
+3
+KSI
+2
+JAVA
+C++
+1
+IADC
+45
+KST
+1
+C++
+2
+Pernic
+Business
+15
+FPMI
+3
+Date analysis
+Social science
+Math
+1
+Pedagogy
+15

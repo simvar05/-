@@ -1,0 +1,29 @@
+---------------------Academic Transcript-----------------------------------
+
+-----------------Student------------------------
+
+Name: Simeon
+EGN: 0549091729
+Birthday: 09.09.2005Faculty Number: 121224041
+Group Number: 41
+Course Number: 1
+Major: KSI
+Education plan: regularly
+
+Subject: C++  Status: Passed!
+Subject: IADC  Status: Passed!
+Subject: JAVA  Status: Passed!
+
+GPA: 4.3
+All passed: 3/3
+
+
+All completed! Congratulations!
+                                Academic calendar of  Winter Break                      
+                           Start:24.12.2026
+                     End: 05.01.2026
+
+
+
+---------------------------------------------------------------------------------------------------
+

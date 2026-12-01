@@ -1,0 +1,1 @@
+//g++ src/AcademicCalendar.cpp src/Date.cpp src/Grade.cpp src/Major.cpp src/Person.cpp src/Student.cpp src/UniversalPortal.cpp src/main.cpp -o program && ./program
