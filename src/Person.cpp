@@ -93,11 +93,11 @@ const std::string& Person::getEgn() const{
     return egn;
 }
 
- void Person::print(std::ostream& os) {
-       os<< "-----------------Student------------------------\n"<<"\nName: "<< getName()<<"\nEGN: "<< getEgn()<<"\nBirthday: "<< getBirthday();
+ void Person::print(std::ostream& os) const {
+       os<<"\nName: "<< getName()<<"\nEGN: "<< getEgn()<<"\nBirthday: "<< getBirthday();
 }
 
- std::ostream& operator<<(std::ostream& os, Person& person){
+ std::ostream& operator<<(std::ostream& os, const Person& person){
     person.print(os);
     return os;
 }

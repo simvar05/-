@@ -37,7 +37,7 @@ class Student: public Person{
     std::map<std::string, Grade>&  getGrades() ;
     const std::map<std::string,Grade>& getGrades() const;
     
-    virtual void print(std::ostream& os) override;
-   friend std::ostream& operator<<(std::ostream& os, Student& student);
+    virtual void print(std::ostream& os) const override;
+   
     
 };

@@ -7,6 +7,8 @@
 #include "AcademicCalendar.h"
 #include "UniversalPortal.h"
 #include <limits>
+#include <thread>
+#include <chrono>
 #include <cmath>
 
 void clearCinLine() {
@@ -69,12 +71,14 @@ int main(){
  
   UniversalPortal portal;
   
+  
 portal.loadMajorsFromFile("src/major.txt");
 
 portal.loadStudentsFromFile("src/student.txt");
 
 portal.loadAcademicCalendarFromFile("src/event.txt");
 
+  while(true){
     int choice;
     printMenu();
     do{
@@ -83,7 +87,10 @@ portal.loadAcademicCalendarFromFile("src/event.txt");
         clearCinLine();
     }while(choice<0 && choice>11);
 
-  
+  if(!choice){
+    std::cout<<"Bye!";
+    break;
+  }
 
   switch (choice)
   {
@@ -189,7 +196,7 @@ portal.loadAcademicCalendarFromFile("src/event.txt");
     std::cin>>facultyNum;
     Student* student=portal.findStudentByFacultyNum(facultyNum);
     if(student==nullptr){
-      std::cout<<"Student with faculty number:"<< facultyNum<<"does not exist!";
+      std::cout<<"Student with faculty number: "<< facultyNum<<" does not exist!";
     }
     else{
       std::cout<<"-----Student--------";
@@ -361,12 +368,16 @@ catch (const std::invalid_argument& e) {
     portal.OutFileStreamStudent(MyFile,facultyNum,academicPeriod);
     break;
   }
-
+ 
+  
   default:
     break;
   }
+  std::cout<<"\nLoading.....\n";
+std::this_thread::sleep_for(std::chrono::seconds(10));
 
-  
+}
+
 
 
 }

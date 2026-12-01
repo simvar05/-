@@ -113,16 +113,13 @@ const std::string& Student::getTypeEduc() const{
 }
 
 
-void Student::print(std::ostream& os)  {
-
+void Student::print(std::ostream& os) const  {
+    os<<"-----------------Student------------------------\n";
     Person::print(os);
     os<<"\nFaculty Number: "<< getFacultyNum()<< "\nGroup Number: "<< getGroupNum()<<"\nCourse Number: " << getCourseNum() << "\nMajor: "<<getMajor().getName()<< "\nEducation plan: "<< getTypeEduc()<< "\n";
 }
 
-std::ostream& operator<<(std::ostream& os, Student& student){
-    student.print(os);
-    return os;
-}
+
 
 void Student::setGrades(const std::map<std::string,Grade>& grades){
                this->grades=grades;

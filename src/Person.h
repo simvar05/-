@@ -29,6 +29,6 @@ class Person{
    void setEgn(const std::string& egn);
     void setBirth(const std::string& birth);
 
-    virtual void print(std::ostream& os);
-    friend std::ostream& operator<<(std::ostream& os, Person& person);
+    virtual void print(std::ostream& os) const ;
+    friend std::ostream& operator<<(std::ostream& os,const Person& person);
 };
