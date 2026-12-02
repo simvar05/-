@@ -40,4 +40,5 @@ class UniversalPortal{
     void loadStudentsFromFile(const std::string& filename);
     void loadAcademicCalendarFromFile(const std::string& filename);
     void showAllAcademicEvents();
+    void showMajorGPA(const std::string& majorName)const;
 };

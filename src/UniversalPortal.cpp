@@ -443,12 +443,14 @@ void UniversalPortal::loadStudentsFromFile(const std::string& filename) {
         throw std::runtime_error("Cannot open students file: " + filename);
     }
 
+    this->students.clear();
+
     size_t studentsCount = 0;
     if (!(in >> studentsCount)) {
         return;
     }
     in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
+   
     for (size_t i = 0; i < studentsCount && in; ++i) {
         std::string name, egn, birthStr, facultyNum, typeEduc, majorName;
         int groupNum = 0, courseNum = 0;
@@ -603,4 +605,26 @@ void UniversalPortal::showAllAcademicEvents(){
     for(const auto& event: getAcademicCalendar()){
         std::cout<<event;
     }
+}
+
+ void UniversalPortal::showMajorGPA(const std::string& majorName)const{
+     Major majorGPA;
+    for(const auto& major:majors){
+        if(major.getName()==majorName){
+            majorGPA=major;
+            break;
+        }
+    }
+    const std::vector<Student> majorStudents=getStudentsByMajor(majorGPA);
+  if(majorStudents.empty()){
+    throw std::invalid_argument("No students in major "+ majorGPA.getName());  
+}
+double averageMajorGPA=0.0;
+for(const auto& student: majorStudents){\
+    if(!student.getGrades().empty()){
+    averageMajorGPA+=GPA(student.getFacultyNum());
+}
+}
+averageMajorGPA=averageMajorGPA/majorStudents.size();
+std::cout<<"\nThe GPA in major "<<majorGPA.getName()<<" is: "<<averageMajorGPA<<"\n";
 }

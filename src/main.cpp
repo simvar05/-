@@ -47,18 +47,19 @@ void printMenu() {
     std::cout << "4.  Add Major\n";
     std::cout << "5.  List Students by Major\n";
     std::cout << "6.  Show All Majors\n";
+    std::cout << "7.  Show Major's GPA\n";
 
     std::cout << "\n--- Grades & GPA ---\n";
-    std::cout << "7.  Add Grade to Student\n";
-    std::cout << "8.  Calculate Student GPA\n";
+    std::cout << "8.  Add Grade to Student\n";
+    std::cout << "9.  Calculate Student GPA\n";
 
     std::cout << "\n--- Academic Calendar ---\n";
-    std::cout << "9.   Add Academic Event\n";
-    std::cout << "10.   Show All Academic Events\n";
+    std::cout << "10.   Add Academic Event\n";
+    std::cout << "11.   Show All Academic Events\n";
  
     std::cout << "\n--- Transcripts & File Export ---\n";
-    std::cout << "11. Generate Academic Transcript (Console)\n";
-    std::cout << "12. Export Student Data to File\n";
+    std::cout << "12. Generate Academic Transcript (Console)\n";
+    std::cout << "13. Export Student Data to File\n";
 
     std::cout << "\n0.  Exit\n";
     std::cout << "---------------------------------------------------\n";
@@ -75,6 +76,7 @@ int main(){
 portal.loadMajorsFromFile("src/major.txt");
 
 portal.loadStudentsFromFile("src/student.txt");
+
 
 portal.loadAcademicCalendarFromFile("src/event.txt");
 
@@ -110,7 +112,7 @@ portal.loadAcademicCalendarFromFile("src/event.txt");
     std::getline(std::cin, egn);
     bool sameNum=false;
     for(const auto& student: portal.getStudents()){
-      if(facultyNum==student.getEgn()){
+      if(egn==student.getEgn()){
         std::cout<<"Two students can't have same EGN: "<<egn<<" Try again!\n";
         sameNum=true;
         break;
@@ -273,7 +275,19 @@ for (const auto& m : portal.getMajors()) {
    break;
   }
 
-  case 7:
+  case 7:{
+
+     std::string name;
+    std::cout<<"Major name: "<<std::flush;
+    std::getline(std::cin,name);
+
+    
+    portal.showMajorGPA(name);
+    break;
+
+  }
+
+  case 8:
    {
 
     std::string fn, course, majorName,dateStr,type;
@@ -299,7 +313,7 @@ for (const auto& m : portal.getMajors()) {
 
    }
 
-  case 8:
+  case 9:
   {
     std::string fn;
     std::cout<<"Faculty Number: ";
@@ -308,7 +322,7 @@ for (const auto& m : portal.getMajors()) {
     break;
   }
 
-  case 9:{
+  case 10:{
 
     std::string academicPeriod;
     std::string startDate;
@@ -330,12 +344,12 @@ for (const auto& m : portal.getMajors()) {
   }
 
 
-  case 10:{
+  case 11:{
     portal.showAllAcademicEvents();
     break;
   }
 
-  case 11:{
+  case 12:{
 
    std::string facultyNum;
     std::string academicPeriod;
@@ -355,7 +369,7 @@ catch (const std::invalid_argument& e) {
     }
   }
 
-  case 12:{
+  case 13:{
       std::ofstream MyFile("src/NewStudentFile.txt");
        std::string facultyNum;
     std::string academicPeriod;
@@ -369,7 +383,7 @@ catch (const std::invalid_argument& e) {
     break;
   }
  
-  
+
   default:
     break;
   }

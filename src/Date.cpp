@@ -11,11 +11,9 @@ Date::Date(): daysOfTheMonth{31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}{
 bool leapYear( const int y){
 
      
-    if((y%4==0 && y%100!=0)||(y%400==0)){
+    return (y%4==0 && y%100!=0)||(y%400==0);
 
-      return false;
-    }
-    return true;
+     
 }
 
   bool Date::ValidDate(const int d, const int m, const int y) const{
