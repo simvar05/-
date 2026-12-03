@@ -1,9 +1,5 @@
-<<<<<<< HEAD
-"# decentralized-app" 
-=======
 # Курсов Проект по ПЕ
 Курсовия ми проект по ПЕ за студентски портал за студенти, оценки, учебен успех, академични дати и факултети, съхранено в конзолно приложение.
->>>>>>> 9256810b13872c267db299df80154b960a778de4
 ## UML Клас диаграма
 
-![UML Class Diagram]("C:\Users\GAME\Desktop\ПЕ Course Project\mermaid-diagram-2026-12-02-040236.png")
+![UML Class Diagram](ПЕ%20Course%20Project/mermaid-diagram-2026-12-02-040236.png)
