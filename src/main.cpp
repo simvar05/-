@@ -50,8 +50,9 @@ void printMenu() {
     std::cout << "7.  Show Major's GPA\n";
 
     std::cout << "\n--- Grades & GPA ---\n";
-    std::cout << "8.  Add Grade to Student\n";
-    std::cout << "9.  Calculate Student GPA\n";
+    std::cout << "8.  Calculate Student GPA\n";
+    std::cout << "9.  Add Grade to Student\n";
+    
 
     std::cout << "\n--- Academic Calendar ---\n";
     std::cout << "10.   Add Academic Event\n";
@@ -288,6 +289,15 @@ for (const auto& m : portal.getMajors()) {
   }
 
   case 8:
+  {
+    std::string fn;
+    std::cout<<"Faculty Number: ";
+    std::getline(std::cin,fn);
+    std::cout<<"The student with name "<<portal.findStudentByFacultyNum(fn)->getName()<<" has GPA: "<<round(portal.GPA(fn)*10.0)/10.0;
+    break;
+  }
+
+  case 9:
    {
 
     std::string fn, course, majorName,dateStr,type;
@@ -312,15 +322,6 @@ for (const auto& m : portal.getMajors()) {
 
 
    }
-
-  case 9:
-  {
-    std::string fn;
-    std::cout<<"Faculty Number: ";
-    std::getline(std::cin,fn);
-    std::cout<<"The student with name "<<portal.findStudentByFacultyNum(fn)->getName()<<" has GPA: "<<round(portal.GPA(fn)*10.0)/10.0;
-    break;
-  }
 
   case 10:{
 
@@ -367,6 +368,7 @@ catch (const std::invalid_argument& e) {
     } catch (const std::exception& e) {
         std::cerr << "Unexpected error: " << e.what() << "\n";
     }
+    break;
   }
 
   case 13:{
