@@ -6,4 +6,4 @@
 >>>>>>> 9256810b13872c267db299df80154b960a778de4
 ## UML Клас диаграма
 
-![UML Class Diagram](docs/uml-class-diagram.png)
+![UML Class Diagram]("C:\Users\GAME\Downloads\mermaid-diagram-2026-12-02-040236.png")
